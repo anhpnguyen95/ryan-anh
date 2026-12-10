@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anh &amp; Ryan · Puglia 2027</title>
+<meta name="claude:search" content="A soft pink, script-lettered celebration website for a long weekend with friends in Diso, Puglia, in September 2027. It has a home page with a countdown, a day-by-day schedule with map and calendar buttons, travel notes on the two villas, and a room picker where guests claim a room or apartment that then shows as taken. Like a wedding website with an RSVP-style room sign-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful hosts; the couple's own words
+   IDEA: the pink stationery of their existing site, one long scroll per page
+   PICTURE: script names large on the home page; room cards on the Rooms page
+   COLOUR and TYPE: blush #f6dad8, oxblood #971c00; Mrs Saint Delafield + Figtree
+   LAYOUT: centred column, script monogram, tab nav, buttons in solid oxblood */
+:root{color-scheme:light;--bg:#f6dad8;--ink:#971c00;--ink2:#7a1700;--card:#fbe9e7;--line:#e7b9b3;--muted:#a8473a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip;text-align:center}
+a{color:inherit}
+.script{font-family:"Mrs Saint Delafield",cursive;font-weight:400;line-height:1.1}
+.col{max-width:760px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-width:160px;min-height:44px;padding:10px 22px;background:var(--ink);color:#fff;border:0;border-radius:3px;font:600 14px Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--ink2)}
+.btn[disabled]{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:26px 16px 6px}
+.mono{font-size:52px;margin:0;text-decoration:none;display:inline-block}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:6px}
+nav a{text-decoration:none;font-size:15px;padding:8px 2px;border-bottom:2px solid transparent}
+nav a[aria-current=page]{border-color:var(--ink)}
+</style>
+<header>
+  <nav aria-label="Pages">
+    <a href="#home" data-p="home">Home</a>
+    <a href="#schedule" data-p="schedule">Schedule</a>
+    <a href="#travel" data-p="travel">Travel</a>
+    <a href="#rooms" data-p="rooms">Rooms</a>
+  </nav>
+</header>
+
+<style>
+.page{display:none;padding-bottom:70px}
+.page.on{display:block}
+.hero-name{font-size:clamp(78px,15vw,132px);margin:0}
+.and{margin:6px 0}
+.date{font-size:clamp(44px,7vw,58px);margin:60px 0 6px}
+.cd{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin-top:22px}
+</style>
+<main>
+<section class="page" id="p-home">
+  <div class="col" style="padding-top:60px">
+    <h1 class="hero-name script">Ryan Ramos</h1>
+    <p class="and">and</p>
+    <h1 class="hero-name script">Anh Nguyen</h1>
+    <p class="date script">September 3, 2027</p>
+    <p>Diso, Italy</p>
+    <div class="cd" id="cd" aria-live="off"></div>
+  </div>
+</section>
+
+<style>
+.intro{max-width:540px;margin:40px auto 0}
+.day{font-size:44px;margin:64px 0 12px}
+.ev{margin:34px auto 0;max-width:720px}
+.ev svg{width:44px;height:44px;stroke:var(--ink);fill:none;stroke-width:1.3}
+.ev h2{font-size:19px;font-weight:700;margin:10px 0 2px}
+.ev .t{margin:0 0 16px}
+.ev .place{margin:0}
+.ev .addr{margin:0 0 16px;font-weight:600}
+.ev p{margin:0 0 14px}
+.acts{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:6px}
+</style>
+<section class="page" id="p-schedule">
+  <div class="col">
+    <p class="intro">We can't wait to spend a long weekend with our closest friends at one of our favorite places on Earth. Expect plenty of food, beach time, long naps, lawn sports and maybe a game of Sardines.</p>
+    <div id="sched"></div>
+  </div>
+</section>
+
+<style>
+.house{margin-top:60px}
+.house svg{width:44px;height:44px;stroke:var(--ink);fill:none;stroke-width:1.3}
+.house h2{font-size:48px;margin:0}
+.house .addr{font-style:italic;font-weight:700;margin:6px 0 16px}
+.house p{margin:0 0 14px}
+.house .price{font-weight:700}
+</style>
+<section class="page" id="p-travel">
+  <div class="col">
+    <p class="intro">We'll be in Diso, a small town in Puglia, Italy. The closest airports are Brindisi (BDS, about 1 hr 15 min away) and Bari (BRI, about 2 hr 15 min away).</p>
+    <p>We've booked three properties in the area so we can stay close together and hang out late into the night (or early in the morning; we are in our 30s after all). You're warmly welcome to stay with us in one of the three places below, all within about ten minutes of each other. If you'd rather book your own place nearby, there are some great masserias and Airbnbs to consider.</p>
+    <div class="house">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 20 22 8l16 12M10 17v20h24V17M18 37v-9h8v9M13 22h5v4h-5zM26 22h5v4h-5z"/></svg>
+      <h2 class="script">Locanda Fiore di Zagara</h2>
+      <p class="addr">Via Maria Montessori, Diso, Puglia 73030, Italy</p>
+      <p>A restored 18th-century house in the village centre with 7 en-suite bedrooms (1 with 2 twin beds), a stone pool, a garden of orange and lemon trees, two courtyards and a big dining room. This is our home base for group dinners.</p>
+      <p class="price">€580 per room for all 3 nights</p>
+      <div class="acts"><a class="btn" href="https://www.wprelais.com/location/locanda-fiore-di-zagara/#description" target="_blank" rel="noopener">View</a><a class="btn" href="#rooms">Choose a room</a></div>
+    </div>
+    <div class="house">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 20 22 8l16 12M10 17v20h24V17M18 37v-9h8v9M13 22h5v4h-5zM26 22h5v4h-5z"/></svg>
+      <h2 class="script">The Diso apartments</h2>
+      <p>Six apartments in a building next door to the Locanda, also part of the Villa Diso complex, with their own pool.</p>
+      <p><a href="https://www.wprelais.com/location/wp-relais-lemon-tree-2/#description" target="_blank" rel="noopener">Lemon Tree</a>, <a href="https://www.wprelais.com/location/wp-relais-orange-blossom-2/#description" target="_blank" rel="noopener">Orange Blossom</a>, <a href="https://www.wprelais.com/location/relais-wind-and-water/#description" target="_blank" rel="noopener">Wind &amp; Water</a>, <a href="https://www.wprelais.com/location/wp-relais-sun-and-breeze-2/#description" target="_blank" rel="noopener">Sun &amp; Breeze</a> and <a href="https://www.wprelais.com/location/relais-tangerine-mint/#description" target="_blank" rel="noopener">Tangerine Mint</a> each have 2 bedrooms and 2 bathrooms and sleep 4.</p>
+      <p class="price">€1,160 per apartment for all 3 nights</p>
+      <p><a href="https://www.wprelais.com/location/wp-relais-olive-scent-2/#description" target="_blank" rel="noopener">Olive Scent</a> has 1 bedroom plus a sofa bed and sleeps 3.</p>
+      <p class="price">€580 for all 3 nights</p>
+      <p>Each has its own kitchen and private garden or terrace, and cribs are available. We'd love to offer these to families first, since a kitchen and your own front door make life with little ones much easier.</p>
+      <div class="acts"><a class="btn" href="#rooms">Choose an apartment</a></div>
+    </div>
+    <div class="house">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 20 22 8l16 12M10 17v20h24V17M18 37v-9h8v9M13 22h5v4h-5zM26 22h5v4h-5z"/></svg>
+      <h2 class="script">Villa Marittima</h2>
+      <p class="addr">111 Via Litoranea Tricase, Castro, Puglia 73030, Italy</p>
+      <p>A 5-bedroom villa about 10 metres from the sea, with steps down to the water, a panoramic pool and two terraces. Four double rooms (two with sea views) and a room with 2 twin beds. This villa is a 10-minute drive from the Locanda and the apartments.</p>
+      <p class="price">€750 per room for all 3 nights</p>
+      <div class="acts"><a class="btn" href="https://www.wprelais.com/location/villa-marittima/#description" target="_blank" rel="noopener">View</a><a class="btn" href="#rooms">Choose a room</a></div>
+    </div>
+    <p style="margin-top:50px"><b>Choosing your room:</b> on the Rooms page you can see every room and claim the one you'd like. Once a room is claimed, it's held for you and shows as taken to everyone else.</p>
+  </div>
+</section>
+
+<style>
+.rintro{max-width:600px;margin:40px auto 0}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px auto 0;max-width:720px}
+.pr{border:1px solid var(--line);border-radius:4px;padding:14px 10px;background:var(--card)}
+.pr b{display:block;font-size:22px;white-space:nowrap}
+.pr span{font-size:13px}
+.grp{margin-top:56px}
+.grp h2{font-size:48px;margin:0}
+.grp>p{max-width:600px;margin:6px auto 0}
+.grp .lnk{margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;margin-top:22px;text-align:left}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.card h3{font-size:16px;margin:0}
+.card .d{font-size:14px;margin:0;flex:1}
+.card .p{font-weight:700;margin:6px 0 4px;white-space:nowrap}
+.card .who{font-size:14px;margin:0 0 8px}
+.card .btn{min-width:0;width:100%}
+.card.taken{background:transparent;border-style:dashed;color:var(--muted)}
+.card.taken h3{text-decoration:line-through}
+.banner{max-width:600px;margin:20px auto 0;padding:10px 14px;border:1px dashed var(--ink);border-radius:4px;font-size:14px}
+@media(max-width:600px){.prices{grid-template-columns:1fr}}
+</style>
+<section class="page" id="p-rooms">
+  <div class="col" style="max-width:900px">
+    <p class="rintro">You're warmly welcome to stay with us in one of the three places below, all within about ten minutes of each other. Pick a room, add your names, and it's yours: it will show as taken for everyone else. Prefer to book your own place nearby? That's completely fine; just let us know.</p>
+    <div class="prices">
+      <div class="pr"><b>€580</b><span>per room, Locanda Fiore di Zagara</span></div>
+      <div class="pr"><b>€1,160</b><span>per 2-bedroom apartment, Diso</span></div>
+      <div class="pr"><b>€750</b><span>per room, Villa Marittima</span></div>
+    </div>
+    <p style="margin-top:12px;font-size:14px">All prices are for the three nights, Friday to Monday. Kids stay free and cribs are available. Nothing is due now.</p>
+    <p class="banner" id="banner" hidden></p>
+    <div id="groups"></div>
+  </div>
+</section>
+</main>
+
+<style>
+dialog{border:0;border-radius:6px;padding:0;max-width:440px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);text-align:left}
+dialog::backdrop{background:rgb(60 10 0/.35)}
+dialog form{padding:22px}
+dialog h2{font-size:42px;margin:0;text-align:center}
+dialog .sub{text-align:center;margin:0 0 16px}
+dialog label{display:grid;gap:4px;font-size:14px;margin-bottom:12px}
+dialog input,dialog textarea{font:16px Figtree,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:3px;padding:10px 12px;min-height:44px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hp{position:absolute;left:-9999px}
+.dacts{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.dacts .ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.msg{min-height:22px;margin:8px 0 0;font-size:14px}
+footer{padding:30px 16px 50px;font-size:13px}
+</style>
+<dialog id="dlg">
+  <form id="f" method="dialog">
+    <h2 class="script" id="dTitle">Room</h2>
+    <p class="sub" id="dSub"></p>
+    <label>Your name(s), as you'd like them shown<input id="names" required maxlength="120" autocomplete="name" placeholder="e.g. Chris &amp; Tess"></label>
+    <div class="two">
+      <label>Adults<input id="adults" type="number" min="1" max="8" value="2" required></label>
+      <label>Kids (ages in the note)<input id="kids" type="number" min="0" max="8" value="0"></label>
+    </div>
+    <label>Note for us (optional)<textarea id="note" rows="2" maxlength="400" placeholder="Kids' ages, a crib, arriving late…"></textarea></label>
+    <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="dacts"><button class="btn ghost" type="button" id="cancel">Cancel</button><button class="btn" type="submit" id="go">Claim it</button></div>
+    <p class="msg" id="dMsg" role="status"></p>
+  </form>
+</dialog>
+
+<footer>Questions? Text Ryan on 917-841-0294 or Anh on 857-277-2261.</footer>
+
+<script>
+{
+/* After deploying the Google Apps Script web app, paste its URL here (ends in /exec). */
+const API_URL = "";
+
+const ICON={people:'<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="14" cy="11" r="4"/><circle cx="30" cy="11" r="4"/><path d="M8 36V22a6 6 0 0 1 12 0v14M24 36V22a6 6 0 0 1 12 0v14M20 25c0-2 2-3 2-1 0-2 2-1 2 1s-2 3-2 3-2-1-2-3z"/></svg>',
+ cal:'<svg viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="10" width="30" height="27" rx="3"/><path d="M7 17h30M14 7v6M30 7v6M22 31s-6-3.6-6-7.4a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 3.8-6 7.4-6 7.4z"/></svg>'};
+const LOC={name:"WP Relais Locanda Fiore di Zagara",addr:"Via Maria Montessori, Diso, Puglia 73030, Italy"};
+const SCHED=[
+ {day:"Friday, September 3, 2027",d:"20270903",ev:[
+  {icon:"cal",t:"Dinner",s:"1830",e:"2300",time:"6:30 pm - 11:00 pm",...LOC}]},
+ {day:"Saturday, September 4, 2027",d:"20270904",ev:[
+  {icon:"cal",t:"Beach Club",s:"1200",e:"1700",time:"12:00 pm - 5:00 pm",name:"Bagno Marino Archi",addr:"Via Fontanelle, Santa Cesarea Terme, Puglia 73020, Italy",body:["Swimsuits, sunscreen, sunglasses, snorkels","Join us at our absolute favorite beach on the Adriatic coast! We discovered this gem of a beach club when we first visited Puglia. It's filled with locals tanning, eating ice cream and of course, swimming. The water is crystal clear & warm as a bath. Put on your snorkel gear to follow schools of silver fish or climb onto floating bouncy houses & slide into the sea (Ryan will def be doing this).","Feel free to also use this time to explore Puglia.","Depending on how many people are joining, we can buy lounge chairs when we arrive or reserve ahead of time."]},
+  {icon:"cal",t:"Dinner",s:"1900",e:"2300",time:"7:00 pm - 11:00 pm",name:"Villa Marittima",addr:"111 Via Litoranea, Marina di Marittima, Puglia 73030, Italy"}]},
+ {day:"Sunday, September 5, 2027",d:"20270905",ev:[
+  {icon:"cal",t:"More Beach",s:"1200",e:"1800",time:"12:00 pm - 6:00 pm",body:["Join us for a day of beach hopping, cliff jumping and napping in the sun! Feel free to also use this time to explore Puglia."]},
+  {icon:"cal",t:"Dinner",s:"1900",e:"2200",time:"7:00 pm - 10:00 pm",...LOC,body:["White (think Mamma Mia!)"]}]},
+ {day:"Monday, September 6, 2027",d:"20270906",ev:[
+  {icon:"cal",t:"Breakfast",s:"0800",e:"1100",time:"8:00 am - 11:00 am",...LOC,body:["Last breakfast together before everyone heads home."]}]}];
+
+const LOCANDA="https://www.wprelais.com/location/locanda-fiore-di-zagara/#description";
+const MARITTIMA="https://www.wprelais.com/location/villa-marittima/#description";
+const GROUPS=[
+ {title:"Locanda Fiore di Zagara",link:LOCANDA,blurb:"A restored 18th-century house in Diso's village centre with a stone pool, a garden of orange and lemon trees, two courtyards and the big dining room where we'll gather for dinner. Every room is en-suite: six doubles and one twin.",units:[
+  ["L1","Room 1","Double room, en-suite",580,"Ryan & Anh"],["L2","Room 2","Double room, en-suite",580],["L3","Room 3","Double room, en-suite",580],
+  ["L4","Room 4","Double room, en-suite",580],["L5","Room 5","Double room, en-suite",580],["L6","Room 6","Double room, en-suite",580],["L7","Room 7","Room with 2 twin beds, en-suite",580]]},
+ {title:"The Diso apartments",blurb:"Six apartments in the building next door to the Locanda, part of the same Villa Diso complex, with their own pool. Each has its own kitchen and private garden or terrace, so we'd love to offer these to families first.",units:[
+  ["LT","Lemon Tree","Whole apartment: 2 bedrooms, 2 bathrooms, sleeps 4",1160,null,"https://www.wprelais.com/location/wp-relais-lemon-tree-2/#description"],
+  ["OB","Orange Blossom","Whole apartment: 2 bedrooms, 2 bathrooms, sleeps 4",1160,null,"https://www.wprelais.com/location/wp-relais-orange-blossom-2/#description"],
+  ["WW","Wind & Water","Whole apartment: 2 bedrooms, 2 bathrooms, sleeps 4",1160,null,"https://www.wprelais.com/location/relais-wind-and-water/#description"],
+  ["SB","Sun & Breeze","Whole apartment: 2 bedrooms, 2 bathrooms, sleeps 4",1160,null,"https://www.wprelais.com/location/wp-relais-sun-and-breeze-2/#description"],
+  ["TM","Tangerine Mint","Whole apartment: 2 bedrooms, 2 bathrooms, sleeps 4",1160,null,"https://www.wprelais.com/location/relais-tangerine-mint/#description"],
+  ["OS","Olive Scent","Whole apartment: 1 bedroom + sofa bed, sleeps 3",580,null,"https://www.wprelais.com/location/wp-relais-olive-scent-2/#description"]]},
+ {title:"Villa Marittima",link:MARITTIMA,blurb:"A 5-bedroom villa about 10 metres from the sea, with steps down to the water, a panoramic pool and two terraces. It's a 10-minute drive from the Locanda and the apartments.",units:[
+  ["M1","Room 1 · ground floor","Double room, en-suite",750],["M2","Room 2 · ground floor","Double room, en-suite",750],
+  ["M3","Room 3 · upper floor","Double room, sea view and terrace",750],["M4","Room 4 · upper floor","Double room, sea view and terrace",750],
+  ["M5","Room 5 · upper floor","Room with 2 twin beds",750]]}];
+const UNIT={}; GROUPS.forEach(g=>g.units.forEach(u=>UNIT[u[0]]={id:u[0],name:u[1],desc:u[2],price:u[3],host:u[4]||null,link:u[5]||null}));
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur=n=>"€"+n.toLocaleString("en-US");
+const $=id=>document.getElementById(id);
+const DEMO=!API_URL;
+let status={}, loaded=false, current=null;
+
+/* pages */
+function show(){
+  const p=(location.hash||"#home").slice(1);
+  const page=["home","schedule","travel","rooms"].includes(p)?p:"home";
+  document.querySelectorAll(".page").forEach(s=>s.classList.toggle("on",s.id==="p-"+page));
+  document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.p===page)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(page==="rooms") load();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",show);
+
+/* countdown to the start of Friday 3 September in Diso (CEST, UTC+2) */
+const START=Date.UTC(2027,8,2,22,0,0);
+function tick(){
+  let s=Math.max(0,Math.floor((START-Date.now())/1000));
+  const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
+  $("cd").innerHTML=[[d,"days"],[h,"hours"],[m,"minutes"],[s,"seconds"]].map(([n,l])=>`<span>${n} ${l}</span>`).join("");
+}
+tick(); const cdTimer=setInterval(tick,1000);
+
+/* schedule */
+const gcal=(e,d)=>"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(e.t+" · Puglia")+"&dates="+d+"T"+e.s+"00/"+d+"T"+e.e+"00&ctz=Europe/Rome"+(e.addr?"&location="+encodeURIComponent((e.name?e.name+", ":"")+e.addr):"");
+const gmap=e=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((e.name?e.name+", ":"")+e.addr);
+$("sched").innerHTML=SCHED.map(day=>`<h2 class="day script">${esc(day.day)}</h2>`+day.ev.map(e=>`<div class="ev">${ICON[e.icon]}<h2>${esc(e.t)}</h2><p class="t">${esc(e.time)}</p>${e.addr?`<p class="place">${esc(e.name)}</p><p class="addr"><a href="${gmap(e)}" target="_blank" rel="noopener">${esc(e.addr)}</a></p>`:""}${(e.body||[]).map(b=>`<p>${esc(b)}</p>`).join("")}<div class="acts">${e.addr?`<a class="btn" href="${gmap(e)}" target="_blank" rel="noopener">Map</a>`:""}<a class="btn" href="${gcal(e,day.d)}" target="_blank" rel="noopener">Add to calendar</a></div></div>`).join("")).join("");
+
+/* rooms */
+function owner(id){const u=UNIT[id];if(u.host)return u.host;const s=status[id];return s&&s.taken?(s.names||"someone"):null}
+function renderRooms(){
+  $("groups").innerHTML=GROUPS.map(g=>`<div class="grp"><h2 class="script">${esc(g.title)}</h2><p>${esc(g.blurb)}</p>${g.link?`<p class="lnk"><a href="${g.link}" target="_blank" rel="noopener">See photos and details</a></p>`:""}<div class="cards">${g.units.map(u=>card(u[0])).join("")}</div></div>`).join("");
+}
+function card(id){
+  const u=UNIT[id], who=owner(id);
+  const btn=who?"":`<button class="btn" type="button" data-claim="${id}" ${loaded?"":"disabled"}>${loaded?"Claim this":DEMO?"Opens soon":"Loading…"}</button>`;
+  return `<div class="card${who?" taken":""}"><h3>${esc(u.name)}</h3><p class="d">${esc(u.desc)}${u.link?` · <a href="${u.link}" target="_blank" rel="noopener">photos</a>`:""}</p><p class="p">${eur(u.price)} <span style="font-weight:400">for 3 nights</span></p>${who?`<p class="who">Taken by ${esc(who)}</p>`:""}${btn}</div>`;
+}
+let loading=false;
+async function load(){
+  if(DEMO){$("banner").hidden=false;$("banner").textContent="Room sign-up opens soon. Have a look around, and we'll let you know when you can claim a room.";renderRooms();return}
+  if(loading) return; loading=true;
+  try{
+    const r=await fetch(API_URL+"?action=list",{cache:"no-store"});
+    const j=await r.json(); if(!j.ok) throw new Error(j.error||"bad");
+    status=j.rooms||{}; loaded=true; $("banner").hidden=true;
+  }catch(err){$("banner").hidden=false;$("banner").textContent="We couldn't load which rooms are taken just now. Please refresh in a minute, or text us."}
+  loading=false; renderRooms();
+}
+$("groups").addEventListener("click",e=>{
+  const b=e.target.closest("[data-claim]"); if(!b) return;
+  current=b.dataset.claim; const u=UNIT[current];
+  $("dTitle").textContent=u.name;
+  $("dSub").textContent=`${u.desc} · ${eur(u.price)} for 3 nights`;
+  $("dMsg").textContent=""; $("go").disabled=false;
+  $("dlg").showModal(); $("names").focus();
+});
+$("cancel").addEventListener("click",()=>$("dlg").close());
+$("f").addEventListener("submit",async e=>{
+  e.preventDefault(); if(!current) return;
+  if(!$("f").reportValidity()) return;
+  const data={action:"claim",id:current,names:$("names").value.trim(),adults:+$("adults").value||1,kids:+$("kids").value||0,note:$("note").value.trim(),website:$("website").value};
+  $("go").disabled=true; $("dMsg").textContent="Saving…";
+  if(DEMO){status[current]={taken:true,names:data.names};$("dlg").close();renderRooms();return}
+  try{
+    const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+    const j=await r.json();
+    if(j.rooms) status=j.rooms;
+    if(j.ok){$("dlg").close();renderRooms();$("banner").hidden=false;$("banner").textContent=`Done! ${UNIT[current].name} is yours. We'll be in touch about payment closer to the time.`;$("banner").scrollIntoView({block:"center"})}
+    else if(j.error==="taken"){$("dMsg").textContent="Sorry, someone claimed this a moment ago. Please choose another.";renderRooms()}
+    else{$("dMsg").textContent="That didn't save. Please try again, or text us.";$("go").disabled=false}
+  }catch(err){$("dMsg").textContent="That didn't save. Please try again, or text us.";$("go").disabled=false}
+});
+
+renderRooms(); show();
+}
+</script>
+</body>
+</html>
