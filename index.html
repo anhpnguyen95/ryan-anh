@@ -204,12 +204,6 @@ nav a[aria-current=page]{border-color:var(--ink)}
 <section class="page" id="p-rooms">
   <div class="col" style="max-width:900px">
     <p class="rintro">You're warmly welcome to stay with us in one of the three places below, all within about ten minutes of each other. Pick a room, add your names, and it's yours: it will show as taken for everyone else. Prefer to book your own place nearby? That's completely fine; just let us know.</p>
-    <div class="prices">
-      <div class="pr"><b>€580</b><span>per room, Locanda Fiore di Zagara</span></div>
-      <div class="pr"><b>€1,160</b><span>per 2-bedroom apartment, Diso</span></div>
-      <div class="pr"><b>€750</b><span>per room, Villa Marittima</span></div>
-    </div>
-    <p style="margin-top:12px;font-size:14px">All prices are for the three nights, Friday to Monday. Kids stay free and cribs are available. Nothing is due now.</p>
     <p class="banner" id="banner" hidden></p>
     <div id="groups"></div>
   </div>
@@ -228,6 +222,7 @@ dialog input,dialog textarea{font:16px Figtree,sans-serif;color:var(--ink);backg
 .hp{position:absolute;left:-9999px}
 .dacts{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
 .dacts .ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.pay{font-size:14px;margin:2px 0 12px;padding:10px 12px;border:1px dashed var(--line);border-radius:3px;background:var(--card)}
 .msg{min-height:22px;margin:8px 0 0;font-size:14px}
 footer{padding:30px 16px 50px;font-size:13px}
 </style>
@@ -241,6 +236,7 @@ footer{padding:30px 16px 50px;font-size:13px}
       <label>Kids (ages in the note)<input id="kids" type="number" min="0" max="8" value="0"></label>
     </div>
     <label>Note for us (optional)<textarea id="note" rows="2" maxlength="400" placeholder="Kids' ages, a crib, arriving late…"></textarea></label>
+    <p class="pay">Once you've claimed your room, feel free to Venmo us for it anytime before the trip, whenever suits you.</p>
     <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="dacts"><button class="btn ghost" type="button" id="cancel">Cancel</button><button class="btn" type="submit" id="go">Claim it</button></div>
     <p class="msg" id="dMsg" role="status"></p>
@@ -359,7 +355,7 @@ $("f").addEventListener("submit",async e=>{
     const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
     const j=await r.json();
     if(j.rooms) status=j.rooms;
-    if(j.ok){$("dlg").close();renderRooms();$("banner").hidden=false;$("banner").textContent=`Done! ${UNIT[current].name} is yours. We'll be in touch about payment closer to the time.`;$("banner").scrollIntoView({block:"center"})}
+    if(j.ok){$("dlg").close();renderRooms();$("banner").hidden=false;$("banner").textContent=`Done! ${UNIT[current].name} is yours. You can Venmo us for it anytime.`;$("banner").scrollIntoView({block:"center"})}
     else if(j.error==="taken"){$("dMsg").textContent="Sorry, someone claimed this a moment ago. Please choose another.";renderRooms()}
     else{$("dMsg").textContent="That didn't save. Please try again, or text us.";$("go").disabled=false}
   }catch(err){$("dMsg").textContent="That didn't save. Please try again, or text us.";$("go").disabled=false}
