@@ -27,7 +27,44 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="locked">
+<style>
+body.locked header,body.locked main,body.locked footer{display:none}
+#gate{display:none;min-height:100vh;align-items:center;justify-content:center;padding:24px}
+body.locked #gate{display:flex}
+#gate form{max-width:340px;width:100%}
+#gate h1{font-size:64px;margin:0 0 8px}
+#gate p{margin:0 0 18px}
+#gate input{font:16px Figtree,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:3px;padding:10px 12px;min-height:44px;width:100%;text-align:center;margin-bottom:10px}
+#gate .btn{width:100%}
+#gateMsg{min-height:22px;margin-top:10px;font-size:14px}
+</style>
+<div id="gate">
+  <form id="gateForm" autocomplete="off">
+    <h1 class="script">Benvenuti</h1>
+    <p>Please enter the passcode from your invitation.</p>
+    <label for="code" class="sr" style="position:absolute;left:-9999px">Passcode</label>
+    <input id="code" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Passcode">
+    <button class="btn" type="submit">Enter</button>
+    <p id="gateMsg" role="status"></p>
+  </form>
+</div>
+<script>
+{
+  const HASH="707d11765de821e5bd52bfc135ce9e1e0400f6aabad78a0cdb4543dc22669e49";
+  const KEY="puglia-pass";
+  const sha=async t=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))).map(b=>b.toString(16).padStart(2,"0")).join("");
+  const open=()=>document.body.classList.remove("locked");
+  try{ if(localStorage.getItem(KEY)===HASH) open(); }catch(e){}
+  document.getElementById("gateForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const h=await sha(document.getElementById("code").value.trim().toLowerCase());
+    if(h===HASH){ try{localStorage.setItem(KEY,HASH)}catch(e){} open(); window.scrollTo(0,0); }
+    else document.getElementById("gateMsg").textContent="That's not quite it. Check your invitation, or text Ryan or Anh.";
+  });
+  if(document.body.classList.contains("locked")) document.getElementById("code").focus();
+}
+</script>
 
 <style>
 header{padding:26px 16px 6px}
