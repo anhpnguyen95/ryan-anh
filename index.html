@@ -85,8 +85,9 @@ nav a[aria-current=page]{border-color:var(--ink)}
 <style>
 .page{display:none;padding-bottom:70px}
 .page.on{display:block}
-.hero-name{font-size:clamp(78px,15vw,132px);margin:0}
-.and{margin:6px 0}
+.hero-name{font-size:clamp(78px,15vw,132px);margin:0;line-height:1.25}
+.and{margin:4px 0 clamp(18px,3vw,30px)}
+.tag{font-size:clamp(34px,5.5vw,50px);margin:2px 0 0;line-height:1.2}
 .date{font-size:clamp(44px,7vw,58px);margin:60px 0 6px}
 .cd{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin-top:22px}
 </style>
@@ -96,6 +97,7 @@ nav a[aria-current=page]{border-color:var(--ink)}
     <h1 class="hero-name script">Ryan Ramos</h1>
     <p class="and">and</p>
     <h1 class="hero-name script">Anh Nguyen</h1>
+    <p class="tag script">’s very very late celebration</p>
     <p class="date script">September 3, 2027</p>
     <p>Diso, Italy</p>
     <div class="cd" id="cd" aria-live="off"></div>
@@ -295,7 +297,7 @@ const START=Date.UTC(2027,8,2,22,0,0);
 function tick(){
   let s=Math.max(0,Math.floor((START-Date.now())/1000));
   const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
-  $("cd").innerHTML=[[d,"days"],[h,"hours"],[m,"minutes"],[s,"seconds"]].map(([n,l])=>`<span>${n} ${l}</span>`).join("");
+  $("cd").innerHTML=[[d,"days"],[h,"hours"],[m,"minutes"],[s,"seconds"]].map(([n,l])=>`<span>${n} ${n===1?l.slice(0,-1):l}</span>`).join("");
 }
 tick(); const cdTimer=setInterval(tick,1000);
 
