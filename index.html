@@ -161,11 +161,11 @@ nav a[aria-current=page]{border-color:var(--ink)}
       <h2 class="script">The Diso apartments</h2>
       <p>Six apartments in a building next door to the Locanda, also part of the Villa Diso complex, with their own pool.</p>
       <p><a href="https://www.wprelais.com/location/wp-relais-lemon-tree-2/#description" target="_blank" rel="noopener">Lemon Tree</a>, <a href="https://www.wprelais.com/location/wp-relais-orange-blossom-2/#description" target="_blank" rel="noopener">Orange Blossom</a>, <a href="https://www.wprelais.com/location/relais-wind-and-water/#description" target="_blank" rel="noopener">Wind &amp; Water</a>, <a href="https://www.wprelais.com/location/wp-relais-sun-and-breeze-2/#description" target="_blank" rel="noopener">Sun &amp; Breeze</a> and <a href="https://www.wprelais.com/location/relais-tangerine-mint/#description" target="_blank" rel="noopener">Tangerine Mint</a> each have 2 bedrooms and 2 bathrooms and sleep 4.</p>
-      <p class="price">€1,160 per apartment for all 3 nights</p>
+      <p class="price">€580 per bedroom for all 3 nights (€1,160 for the whole apartment)</p>
       <p><a href="https://www.wprelais.com/location/wp-relais-olive-scent-2/#description" target="_blank" rel="noopener">Olive Scent</a> has 1 bedroom plus a sofa bed and sleeps 3.</p>
-      <p class="price">€580 for all 3 nights</p>
-      <p>Each has its own kitchen and private garden or terrace, and cribs are available. We'd love to offer these to families first, since a kitchen and your own front door make life with little ones much easier.</p>
-      <div class="acts"><a class="btn" href="#rooms">Choose an apartment</a></div>
+      <p class="price">€580 for the whole apartment for all 3 nights</p>
+      <p>Each has its own kitchen and private garden or terrace, and cribs are available. Each bedroom can be claimed on its own. Families are welcome to claim both bedrooms in one apartment, since a kitchen and your own front door make life with little ones much easier.</p>
+      <div class="acts"><a class="btn" href="#rooms">Choose a room</a></div>
     </div>
     <div class="house">
       <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 20 22 8l16 12M10 17v20h24V17M18 37v-9h8v9M13 22h5v4h-5zM26 22h5v4h-5z"/></svg>
@@ -271,12 +271,17 @@ const GROUPS=[
  {title:"Locanda Fiore di Zagara",link:LOCANDA,blurb:"A restored 18th-century house in Diso's village centre with a stone pool, a garden of orange and lemon trees, two courtyards and the big dining room where we'll gather for dinner. Every room is en-suite: six doubles and one twin.",units:[
   ["L1","Room 1","Double room, en-suite",580,"Ryan & Anh"],["L2","Room 2","Double room, en-suite",580],["L3","Room 3","Double room, en-suite",580],
   ["L4","Room 4","Double room, en-suite",580],["L5","Room 5","Double room, en-suite",580],["L6","Room 6","Double room, en-suite",580],["L7","Room 7","Room with 2 twin beds, en-suite",580]]},
- {title:"The Diso apartments",blurb:"Six apartments in the building next door to the Locanda, part of the same Villa Diso complex, with their own pool. Each has its own kitchen and private garden or terrace, so we'd love to offer these to families first.",units:[
-  ["LT","Lemon Tree","Whole apartment: 2 bedrooms, 2 bathrooms, sleeps 4",1160,null,"https://www.wprelais.com/location/wp-relais-lemon-tree-2/#description"],
-  ["OB","Orange Blossom","Whole apartment: 2 bedrooms, 2 bathrooms, sleeps 4",1160,null,"https://www.wprelais.com/location/wp-relais-orange-blossom-2/#description"],
-  ["WW","Wind & Water","Whole apartment: 2 bedrooms, 2 bathrooms, sleeps 4",1160,null,"https://www.wprelais.com/location/relais-wind-and-water/#description"],
-  ["SB","Sun & Breeze","Whole apartment: 2 bedrooms, 2 bathrooms, sleeps 4",1160,null,"https://www.wprelais.com/location/wp-relais-sun-and-breeze-2/#description"],
-  ["TM","Tangerine Mint","Whole apartment: 2 bedrooms, 2 bathrooms, sleeps 4",1160,null,"https://www.wprelais.com/location/relais-tangerine-mint/#description"],
+ {title:"The Diso apartments",blurb:"Six apartments in the building next door to the Locanda, part of the same Villa Diso complex, with their own pool. Each has its own kitchen and private garden or terrace. You can claim one bedroom, or both bedrooms in the same apartment if you're a family or travelling with friends.",units:[
+  ["LT1","Lemon Tree · Bedroom 1","Bedroom 1 of 2, own bathroom; shares the kitchen and terrace",580,null,"https://www.wprelais.com/location/wp-relais-lemon-tree-2/#description"],
+  ["LT2","Lemon Tree · Bedroom 2","Bedroom 2 of 2, own bathroom; shares the kitchen and terrace",580,null,"https://www.wprelais.com/location/wp-relais-lemon-tree-2/#description"],
+  ["OB1","Orange Blossom · Bedroom 1","Bedroom 1 of 2, own bathroom; shares the kitchen and terrace",580,null,"https://www.wprelais.com/location/wp-relais-orange-blossom-2/#description"],
+  ["OB2","Orange Blossom · Bedroom 2","Bedroom 2 of 2, own bathroom; shares the kitchen and terrace",580,null,"https://www.wprelais.com/location/wp-relais-orange-blossom-2/#description"],
+  ["WW1","Wind & Water · Bedroom 1","Bedroom 1 of 2, own bathroom; shares the kitchen and terrace",580,null,"https://www.wprelais.com/location/relais-wind-and-water/#description"],
+  ["WW2","Wind & Water · Bedroom 2","Bedroom 2 of 2, own bathroom; shares the kitchen and terrace",580,null,"https://www.wprelais.com/location/relais-wind-and-water/#description"],
+  ["SB1","Sun & Breeze · Bedroom 1","Bedroom 1 of 2, own bathroom; shares the kitchen and terrace",580,null,"https://www.wprelais.com/location/wp-relais-sun-and-breeze-2/#description"],
+  ["SB2","Sun & Breeze · Bedroom 2","Bedroom 2 of 2, own bathroom; shares the kitchen and terrace",580,null,"https://www.wprelais.com/location/wp-relais-sun-and-breeze-2/#description"],
+  ["TM1","Tangerine Mint · Bedroom 1","Bedroom 1 of 2, own bathroom; shares the kitchen and terrace",580,null,"https://www.wprelais.com/location/relais-tangerine-mint/#description"],
+  ["TM2","Tangerine Mint · Bedroom 2","Bedroom 2 of 2, own bathroom; shares the kitchen and terrace",580,null,"https://www.wprelais.com/location/relais-tangerine-mint/#description"],
   ["OS","Olive Scent","Whole apartment: 1 bedroom + sofa bed, sleeps 3",580,null,"https://www.wprelais.com/location/wp-relais-olive-scent-2/#description"]]},
  {title:"Villa Marittima",link:MARITTIMA,blurb:"A 5-bedroom villa about 10 metres from the sea, with steps down to the water, a panoramic pool and two terraces. It's a 10-minute drive from the Locanda and the apartments.",units:[
   ["M1","Room 1 · ground floor","Double room, en-suite",750],["M2","Room 2 · ground floor","Double room, en-suite",750],
